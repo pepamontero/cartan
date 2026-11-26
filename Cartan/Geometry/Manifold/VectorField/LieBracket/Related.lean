@@ -25,9 +25,12 @@ variable
 variable (x : M)
 #check mlieBracket I V W
 
-theorem naturality_LieBracket (h : ContMDiff I I' n F)
+theorem naturality_LieBracket (hF : MDiff F)
     (h1 : MRelated I I' F V V') (h2 : MRelated I I' F W W') :
     MRelated I I' F (mlieBracket I V W) (mlieBracket I' V' W') := by
-
-
+  rw [characterization_of_MRelated _ _ hF] at h1 h2 ⊢
+  intro f hf p
+  specialize h1 f hf p
+  specialize h2 f hf p
+  -- [VectorField.fderiv_apply_lieBracket_of_isSymmSndFDerivAt]
   sorry

@@ -16,17 +16,22 @@ variable
   {n : ℕ∞ω}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']
-  (F : M → M')
-  (V : Π (x : M), TangentSpace I x) (V' : Π (x : M'), TangentSpace I' x)
+  {F : M → M'}
+  {V : Π (x : M), TangentSpace I x} {V' : Π (x : M'), TangentSpace I' x}
 
 -- note. in the definition we dont ask for F to be Cn bc mfderiv doesnt
 -- but in practice we will often need this
-variable (I I') in
+variable (I I' F V V') in
 def MRelated : Prop := ∀ p : M, mfderiv I I' F p (V p) = V' (F p)
 
+variable (V V') in
 lemma characterization_of_MRelated (hF : MDiff F) :
     MRelated I I' F V V' ↔
       ∀ f : M' → 𝕜, MDiff f →
       ∀ p : M, d% (f ∘ F) p (V p) = d% f (F p) (V' (F p)) := by
+  constructor
+  · intro h f hf p
+    rw [mvfderiv_comp_apply p (hf (F p)) (hF p), h]
+  · intro h p
 
-  sorry
+    sorry
