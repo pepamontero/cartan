@@ -24,14 +24,11 @@ lemma naturality_of_integral_curvesAt (hF : MDiff F) (h : MRelated I I' F V V')
     {γ : ℝ → M} (t : ℝ) (hγ : IsMIntegralCurveAt γ V t) :
     IsMIntegralCurveAt (F ∘ γ) V' t := by
   filter_upwards [hγ] with x hx
-  have aux := HasMFDerivAt.comp
-    (f:=γ) (g:=F) x (hf:=hx) (hg :=MDifferentiableAt.hasMFDerivAt (hF (γ x)))
-  refine HasMFDerivAt.congr_mfderiv aux ?_
+  refine HasMFDerivAt.congr_mfderiv
+    (HasMFDerivAt.comp x (MDifferentiableAt.hasMFDerivAt (hF (γ x))) hx) ?_
   refine Eq.symm (ContinuousLinearMap.ext_ring ?_)
-  simp only [Function.comp_apply, ContinuousLinearMap.smulRight_apply, one_apply_eq_self, one_smul]
-  rw [← h (γ x)]
   change _ = mfderiv% F (γ x) ((1 : ℝ) • V (γ x))
-  rw [one_smul]
+  simp [← h (γ x)]
 
 lemma naturality_of_integral_curves
     (h : MRelated I I' F V V') (γ : ℝ → M) (hF : MDiff F)
