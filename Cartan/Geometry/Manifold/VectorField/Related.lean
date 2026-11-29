@@ -3,6 +3,24 @@ import Mathlib.Analysis.LocallyConvex.SeparatingDual
 
 /-!
 # Definition of F-relatedness
+
+## Main definitions
+
+Let `F : M → M'`, `V` a vector field on `M` and `V'` a vector field on `M'`.
+
+* `MRelated`: `V` and `V'` are `F`-related if `dF_p (V_p) = V'_{F_p}`.
+
+## Main results
+
+## TODO
+
+* define `MRelatedAt` and `MRelatedOn`
+Basic API:
+* `MRelated id V V`
+* composition (chain rule)
+* linearity (lemmas for 0, + and ·)
+* if `mfderiv F p` is invertible, then relatedness is equivalent to
+  V_p = mpullback F V' p (this is our note on how this def relates to mathlib)
 -/
 
 open scoped ContDiff Manifold
@@ -24,6 +42,8 @@ variable
 -- but in practice we will often need this
 variable (I I' F V V') in
 def MRelated : Prop := ∀ p : M, mfderiv I I' F p (V p) = V' (F p)
+
+
 
 --- this probably needs extra hypothesis (SeparatingDual?)
 --- and in general i think it doesnt actually make sense
