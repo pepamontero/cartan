@@ -111,6 +111,32 @@ lemma MRelated.comp (hF : MDiff F) (hG : MDiff G)
   intro p
   exact (hV.mrelatedAt p).comp (hF p) (hG (F p)) (hV'.mrelatedAt (F p))
 
+lemma mrelatedAt_zero (p : M) : MRelatedAt I I' F (fun _ ↦ 0) (fun _ ↦ 0) p := by
+  simp [MRelatedAt]
+
+lemma mrelatedOn_zero (s : Set M) : MRelatedOn I I' F (fun _ ↦ 0) (fun _ ↦ 0) s := by
+  simp [MRelatedOn, MRelatedAt]
+
+lemma mrelated_zero : MRelated I I' F (fun _ ↦ 0) (fun _ ↦ 0) := by
+  simp [MRelated, MRelatedAt]
+
+variable {W : Π (x : M), TangentSpace I x} {W' : Π (x : M'), TangentSpace I' x}
+
+lemma MRelatedAt.add {p : M}
+    (hV : MRelatedAt I I' F V V' p) (hW : MRelatedAt I I' F W W' p) :
+    MRelatedAt I I' F (V + W) (V' + W') p := by
+  simp only [MRelatedAt, Pi.add_apply, map_add]
+  rw [hV, hW]
+
+lemma MRelatedOn.add (s : Set M)
+    (hV : MRelatedOn I I' F V V' s) (hW : MRelatedOn I I' F W W' s) :
+    MRelatedOn I I' F (V + W) (V' + W') s :=
+  fun p hp ↦ (hV p hp).add (hW p hp)
+
+lemma MRelated.add (hV : MRelated I I' F V V') (hW : MRelated I I' F W W') :
+    MRelated I I' F (V + W) (V' + W') :=
+  fun p ↦ (hV p).add (hW p)
+
 --- this probably needs extra hypothesis (SeparatingDual?)
 --- and in general i think it doesnt actually make sense
 variable (V V') in
