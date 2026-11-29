@@ -30,4 +30,5 @@ theorem naturality_LieBracket (hF : MDiff F)
     MRelated I I' F (mlieBracket I V W) (mlieBracket I' V' W') := by
   --- instead of using characterization (which needs extra hyp.)
   --- i will try something similar to mpullback-mlieBracket
+  --- but maybe this is harder than what we need?
   sorry
