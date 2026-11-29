@@ -32,13 +32,10 @@ variable
   {H : Type*} [TopologicalSpace H]
   {H' : Type*} [TopologicalSpace H']
   {I : ModelWithCorners 𝕜 E H} {I' : ModelWithCorners 𝕜 E' H'}
-  {n : ℕ∞ω}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']
   {F : M → M'}
   {V : Π (x : M), TangentSpace I x} {V' : Π (x : M'), TangentSpace I' x}
-
-
 
 variable (I I' F V V') in
 def MRelatedAt (p : M) : Prop := mfderiv I I' F p (V p) = V' (F p)
@@ -79,7 +76,27 @@ lemma mrelatedOn_iff_mrelatedAt {s : Set M} :
     MRelatedOn I I' F V V' s ↔ ∀ p ∈ s, MRelatedAt I I' F V V' p :=
   ⟨fun h p hp ↦ h p hp, id⟩
 
-lemma
+lemma mrelatedAt_id (p : M) : MRelatedAt I I id V V p := by
+  simp [MRelatedAt]
+
+lemma mrelatedOn_id (s : Set M) : MRelatedOn I I id V V s :=
+  fun p _ ↦ mrelatedAt_id p
+
+lemma mrelated_id : MRelated I I id V V :=
+  fun p ↦ mrelatedAt_id p
+
+variable
+  {E'' : Type*} [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
+  {H'' : Type*} [TopologicalSpace H'']
+  {I'' : ModelWithCorners 𝕜 E'' H''}
+  {M'' : Type*} [TopologicalSpace M''] [ChartedSpace H'' M'']
+  {G : M' → M''}
+  {V'' : Π (x : M''), TangentSpace I'' x}
+
+lemma mrelatedAt_comp {p : M} (hF : MDiffAt F p) (hG : MDiffAt G (F p))
+    (hV : MRelatedAt I I' F V V' p) (hV' : MRelatedAt I' I'' G V' V'' (F p)) :
+    MRelatedAt I I'' (G ∘ F) V V'' p := by
+  rwa [MRelatedAt, mfderiv_comp_apply p hG hF (V p), hV]
 
 
 --- this probably needs extra hypothesis (SeparatingDual?)
