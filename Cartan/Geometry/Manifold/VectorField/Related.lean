@@ -1,4 +1,5 @@
 import Mathlib.Geometry.Manifold.VectorField.Pullback
+import Mathlib.Analysis.LocallyConvex.SeparatingDual
 
 /-!
 # Definition of F-relatedness
@@ -24,6 +25,8 @@ variable
 variable (I I' F V V') in
 def MRelated : Prop := ∀ p : M, mfderiv I I' F p (V p) = V' (F p)
 
+--- this probably needs extra hypothesis (SeparatingDual?)
+--- and in general i think it doesnt actually make sense
 variable (V V') in
 lemma characterization_of_MRelated (hF : MDiff F) :
     MRelated I I' F V V' ↔
@@ -33,5 +36,13 @@ lemma characterization_of_MRelated (hF : MDiff F) :
   · intro h f hf p
     rw [mvfderiv_comp_apply p (hf (F p)) (hF p), h]
   · intro h p
+    have (a b : TangentSpace I' (F p)) : a = b ↔ ∀ f : M' → 𝕜, MDiff f →
+      ∀ p : M', d% f p a = d% f p b := by
+      constructor
+      · intro h' _ _ _
+        rw [h']
+      · intro h'
+        sorry
+
 
     sorry
