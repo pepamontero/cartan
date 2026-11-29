@@ -8,7 +8,6 @@ Naturality of integral curves
 
 open scoped Manifold
 
-#check IsMIntegralCurve
 variable
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
