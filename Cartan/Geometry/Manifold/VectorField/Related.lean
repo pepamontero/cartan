@@ -23,7 +23,7 @@ Basic API:
   V_p = mpullback F V' p (this is our note on how this def relates to mathlib)
 -/
 
-open scoped ContDiff Manifold
+open scoped ContDiff Manifold Topology
 
 variable
   {𝕜 : Type*} [NontriviallyNormedField 𝕜]
@@ -38,11 +38,48 @@ variable
   {F : M → M'}
   {V : Π (x : M), TangentSpace I x} {V' : Π (x : M'), TangentSpace I' x}
 
+
+
+variable (I I' F V V') in
+def MRelatedAt (p : M) : Prop := mfderiv I I' F p (V p) = V' (F p)
+
+variable (I I' F V V') in
+def MRelatedOn (s : Set M) : Prop := ∀ p ∈ s, MRelatedAt I I' F V V' p
+
 -- note. in the definition we dont ask for F to be Cn bc mfderiv doesnt
 -- but in practice we will often need this
 variable (I I' F V V') in
-def MRelated : Prop := ∀ p : M, mfderiv I I' F p (V p) = V' (F p)
+def MRelated : Prop := ∀ p : M, MRelatedAt I I' F V V' p
 
+lemma MRelated.mrelatedOn (h : MRelated I I' F V V') (s : Set M) :
+    MRelatedOn I I' F V V' s :=
+  fun p _ ↦ h p
+
+lemma mrelated_iff_mrelatedOn :
+    MRelated I I' F V V' ↔ MRelatedOn I I' F V V' Set.univ :=
+  ⟨fun h ↦ h.mrelatedOn _, fun h p ↦ h p (by trivial)⟩
+
+lemma MRelated.mrelatedAt (h : MRelated I I' F V V') (p : M) :
+    MRelatedAt I I' F V V' p := h p
+
+lemma mrelated_iff_mrelatedAt :
+    MRelated I I' F V V' ↔ ∀ p, MRelatedAt I I' F V V' p := by rfl
+
+lemma MRelatedOn.mono {s s' : Set M} (h : MRelatedOn I I' F V V' s)
+    (hs : s' ⊆ s) : MRelatedOn I I' F V V' s' :=
+  fun p hp ↦ h p (hs hp)
+
+lemma MRelatedOn.mrelatedAt {p : M} {s : Set M} (h : MRelatedOn I I' F V V' s)
+    (hp : p ∈ s) : MRelatedAt I I' F V V' p := h p hp
+
+lemma MRelatedAt.mrelatedOn {s : Set M} (h : ∀ p ∈ s, MRelatedAt I I' F V V' p) :
+    MRelatedOn I I' F V V' s := h
+
+lemma mrelatedOn_iff_mrelatedAt {s : Set M} :
+    MRelatedOn I I' F V V' s ↔ ∀ p ∈ s, MRelatedAt I I' F V V' p :=
+  ⟨fun h p hp ↦ h p hp, id⟩
+
+lemma
 
 
 --- this probably needs extra hypothesis (SeparatingDual?)
