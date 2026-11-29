@@ -93,11 +93,23 @@ variable
   {G : M' → M''}
   {V'' : Π (x : M''), TangentSpace I'' x}
 
-lemma mrelatedAt_comp {p : M} (hF : MDiffAt F p) (hG : MDiffAt G (F p))
+lemma MRelatedAt.comp {p : M} (hF : MDiffAt F p) (hG : MDiffAt G (F p))
     (hV : MRelatedAt I I' F V V' p) (hV' : MRelatedAt I' I'' G V' V'' (F p)) :
     MRelatedAt I I'' (G ∘ F) V V'' p := by
   rwa [MRelatedAt, mfderiv_comp_apply p hG hF (V p), hV]
 
+lemma MRelatedOn.comp {s : Set M} {t : Set M'} (hs : s.MapsTo F t)
+    (hF : ∀ p ∈ s, MDiffAt F p) (hG : ∀ p ∈ t, MDiffAt G p)
+    (hV : MRelatedOn I I' F V V' s) (hV' : MRelatedOn I' I'' G V' V'' t) :
+    MRelatedOn I I'' (G ∘ F) V V'' s := by
+  intro p hp
+  exact (hV.mrelatedAt hp).comp (hF p hp) (hG (F p) (hs hp)) (hV'.mrelatedAt (hs hp))
+
+lemma MRelated.comp (hF : MDiff F) (hG : MDiff G)
+    (hV : MRelated I I' F V V') (hV' : MRelated I' I'' G V' V'') :
+    MRelated I I'' (G ∘ F) V V'' := by
+  intro p
+  exact (hV.mrelatedAt p).comp (hF p) (hG (F p)) (hV'.mrelatedAt (F p))
 
 --- this probably needs extra hypothesis (SeparatingDual?)
 --- and in general i think it doesnt actually make sense
