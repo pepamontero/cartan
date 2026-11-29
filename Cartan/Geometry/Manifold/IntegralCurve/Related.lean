@@ -16,13 +16,12 @@ variable
   {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']
-  (F : M → M')
-  (V : Π (x : M), TangentSpace I x) (V' : Π (x : M'), TangentSpace I' x)
 
+variable {F : M → M'}
+  {V : Π (x : M), TangentSpace I x} {V' : Π (x : M'), TangentSpace I' x}
 
-lemma naturality_of_integral_curvesAt
-    (h : MRelated I I' F V V') (γ : ℝ → M) (t : ℝ) (hF : MDiff F)
-    (hγ : IsMIntegralCurveAt γ V t) :
+lemma naturality_of_integral_curvesAt (hF : MDiff F) (h : MRelated I I' F V V')
+    {γ : ℝ → M} (t : ℝ) (hγ : IsMIntegralCurveAt γ V t) :
     IsMIntegralCurveAt (F ∘ γ) V' t := by
   filter_upwards [hγ] with x hx
   have aux := HasMFDerivAt.comp
@@ -40,4 +39,4 @@ lemma naturality_of_integral_curves
     IsMIntegralCurve (F ∘ γ) V' := by
   refine isMIntegralCurve_iff_isMIntegralCurveAt.mpr ?_
   intro t
-  exact naturality_of_integral_curvesAt F V V' h γ t hF (IsMIntegralCurve.isMIntegralCurveAt hγ t)
+  exact naturality_of_integral_curvesAt hF h t (IsMIntegralCurve.isMIntegralCurveAt hγ t)
